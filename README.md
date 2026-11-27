@@ -1,10 +1,12 @@
 # Outline Depth
 
-![Package logo](vendor/outline_depth/assets/logo.png)
+![Crested caracara](vendor/outline_depth/assets/logo.png)
 
 Enforce one-level heading descent while allowing returns to outer levels when constructing an outline.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Crested caracara.
 
 ## Drive the workflow
 
@@ -36,10 +38,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo outline_depth@0.1.1
+nest demo outline_depth@0.1.2
 blyxc native-run outline_depth-demo/main.blyx
 ```
 
-Install with `nest add outline_depth@0.1.1` and import `vendor::outline_depth::outline_depth`.
+Install with `nest add outline_depth@0.1.2` and import `vendor::outline_depth::outline_depth`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
