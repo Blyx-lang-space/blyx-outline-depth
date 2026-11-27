@@ -1,0 +1,27 @@
+{
+  "outline_depth_start": {
+    "prefix": "outline_depth_start",
+    "body": "outline_depth_start()",
+    "description": "Outline Depth \u00b7 Enforce one-level heading descent while allowing returns to outer levels when constructing an outline."
+  },
+  "outline_depth_step": {
+    "prefix": "outline_depth_step",
+    "body": "outline_depth_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Outline Depth \u00b7 Enforce one-level heading descent while allowing returns to outer levels when constructing an outline."
+  },
+  "outline_depth_command": {
+    "prefix": "outline_depth_command",
+    "body": "outline_depth_command(${1:snapshot})",
+    "description": "Outline Depth \u00b7 Enforce one-level heading descent while allowing returns to outer levels when constructing an outline."
+  },
+  "outline_depth_replay": {
+    "prefix": "outline_depth_replay",
+    "body": "outline_depth_replay(${1:events}, ${2:values})",
+    "description": "Outline Depth \u00b7 Enforce one-level heading descent while allowing returns to outer levels when constructing an outline."
+  },
+  "Import outline_depth": {
+    "prefix": "use_outline_depth",
+    "body": "use vendor::outline_depth::outline_depth;",
+    "description": "Import the installed Outline Depth module"
+  }
+}
