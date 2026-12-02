@@ -1,0 +1,54 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use outline_depth;
+
+pub fn outline_depth_verify_install() -> i64 {
+    let mut state = outline_depth_start();
+    state = outline_depth_step(state, "heading", 1.0);
+    if (outline_depth_command(state)) != "append_heading" { return 1; }
+    state = outline_depth_step(state, "heading", 3.0);
+    if (outline_depth_command(state)) != "report_skipped_level" { return 2; }
+    state = outline_depth_step(state, "heading", 2.0);
+    if (outline_depth_command(state)) != "append_heading" { return 3; }
+    state = outline_depth_step(state, "heading", 1.0);
+    if (outline_depth_command(state)) != "append_heading" { return 4; }
+    state = outline_depth_step(state, "finish", 0.0);
+    if (outline_depth_command(state)) != "export_outline" { return 5; }
+    if (len(outline_depth_step([], "bad", 0.0))) != 0 { return 6; }
+    if (outline_depth_command(outline_depth_step(outline_depth_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(outline_depth_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "heading");
+    events = args_push(events, "heading");
+    events = args_push(events, "heading");
+    events = args_push(events, "heading");
+    events = args_push(events, "finish");
+    if (outline_depth_command(outline_depth_replay(events, [1, 3, 2, 1, 0]))) != "export_outline" { return 9; }
+    let branch_0 = outline_depth_step([0, 0, 0], "heading", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && outline_depth_command(branch_0) == "append_heading") != true { return 10; }
+    let branch_1 = outline_depth_step([1, 0, 0], "heading", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && outline_depth_command(branch_1) == "append_heading") != true { return 11; }
+    let branch_2 = outline_depth_step([1, 0, 0], "heading", 2.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && outline_depth_command(branch_2) == "report_skipped_level") != true { return 12; }
+    let branch_3 = outline_depth_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && outline_depth_command(branch_3) == "export_outline") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn outline_depth_check_name(code: i64) -> str {
+    if code == 1 { return "heading 1.0: append_heading"; }
+    if code == 2 { return "heading 3.0: report_skipped_level"; }
+    if code == 3 { return "heading 2.0: append_heading"; }
+    if code == 4 { return "heading 1.0: append_heading"; }
+    if code == 5 { return "finish 0.0: export_outline"; }
+    if code == 6 { return "len(outline_depth_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "outline_depth_command(outline_depth_step(outline_depth_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(outline_depth_replay(args_new(), [1]))"; }
+    if code == 9 { return "outline_depth_command(outline_depth_replay(events, [1, 3, 2, 1, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && outline_depth_command(branch_0) == \"append_heading\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && outline_depth_command(branch_1) == \"append_heading\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && outline_depth_command(branch_2) == \"report_skipped_level\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && outline_depth_command(branch_3) == \"export_outline\""; }
+    ""
+}
