@@ -1,0 +1,23 @@
+use std::cli;
+use outline_depth;
+use batch;
+
+fn main() {
+    let first = outline_depth_replay_chunk(outline_depth_start(), args_push(args_push(args_new(), "heading"), "unrecognized"), [1.0, 0]);
+    let checkpoint = outline_depth_resume(first);
+    let tail = outline_depth_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "heading"), "heading"), "heading"), "finish"), [3.0, 2.0, 1.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || outline_depth_command(checkpoint) != "append_heading" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = outline_depth_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "heading"), "heading"), "heading"), "heading"), "finish"), [1.0, 3.0, 2.0, 1.0, 0.0]);
+    let recovered = outline_depth_resume(tail);
+    if len(recovered) != 3 || outline_depth_command(recovered) != "export_outline" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = outline_depth_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || outline_depth_command(outline_depth_resume(empty)) != "append_heading" { process_exit(5); }
+    if at(outline_depth_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(outline_depth_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(outline_depth_resume([0, 0, -1, 0, 0])) != 0 || len(outline_depth_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = outline_depth_replay_chunk(outline_depth_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
